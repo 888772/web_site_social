@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-j0n=7sromt6*p137174gr_nyo_%9o*1e*s^uimjl(^r66!=_%j
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'mysite.com',
+    'localhost',
+    '127.0.0.1'
+]
 
 
 # Application definition
@@ -38,6 +42,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'social_django',
+    'django_extensions',
+]
+
+AUTHENTICATION_BACKEND = [
+    'django.contrib.auth.backends.ModelsBackend',
+    'account.authentication.EmailAuthBackend',
+    'social_core.backends.google.GoogleOAuth2',
 ]
 
 MIDDLEWARE = [
