@@ -1,6 +1,7 @@
 const siteUrl = '//127.0.0.1:8000/';
 const styleUrl = siteUrl + 'static/css/bookmarklet.css';
 const minWidth = 250;
+const minHeigth = 250;
 // carregar o css
 var head = document.getElementsByTagName('head')[0];
 var link = document.createElement('link');
@@ -11,12 +12,11 @@ head.appendChild(link);
 // carregando o html
 var body = document.getElementsByTagName('body')[0];
 boxHtml = `
-    <div id="bookmarklet">
-        <a href="#" id="close">&times;</a>
-        <h1>Select an image to bookmark:</h1>
-        <div class="images"></div>
-    </div>
-`;
+  <div id="bookmarklet">
+    <a href="#" id="close">&times;</a>
+    <h1>Select an image to bookmark:</h1>
+    <div class="images"></div>
+  </div>`;
 body.innerHTML += boxHtml;
 
 function bookmarkletLaunch() {
@@ -38,7 +38,19 @@ function bookmarkletLaunch() {
             imageFound.src = image.src;
             imagesFound.append(imageFound);
         }
-    });
+    })
+    // evento para selecionar a imagem e abrir a página de criação do bookmark
+    imagesFound.querySelectorAll('img').forEach(image => {
+        image.addEventListener('click', function(event){
+            imageSelected = event.target;
+            bookmarklet.style.display = 'none';
+            window.open(
+                siteUrl + 'images/create/?url=' + encodeURIComponent(imageSelected.src) + '&title=' + encodeURIComponent(document.title),
+                '_blank'
+            );
+        });
+    })
+
 }
 // iniciar o bookmarklet
 bookmarkletLaunch();

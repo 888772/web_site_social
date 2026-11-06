@@ -3,6 +3,8 @@ from django.contrib.auth import get_user_model
 
 from .models import Profile 
 
+User = get_user_model()
+
 class LoginForm(forms.Form):
     username = forms.CharField()
     password = forms.CharField(widget=forms.PasswordInput)
@@ -28,7 +30,7 @@ class UserRegistrationForm(forms.ModelForm):
         return cd['password2']
     def clean_email(self):
         data = self.cleaned_data['email']
-        if User.objects.filter(email=data).exist():
+        if User.objects.filter(email=data).exists():
             raise forms.ValidationError('Email already in use')
         return data
 
