@@ -1,12 +1,16 @@
 {% load thumbnail %}
+
 {% for image in images %}
     <div class="image">
-        <a href="{{ image.get_absolute_url }}">
-            {% thumbnail image.image 300x0 crop="smart" as im %}
+        {% if image.image %}
             <a href="{{ image.get_absolute_url }}">
-                <img src="{{ im.url }}">
+                <img
+                    src="{% thumbnail image.image 300x0 crop='smart' %}"
+                    alt="{{ image.title }}"
+                >
             </a>
-        </a>
+        {% endif %}
+
         <div class="image-info">
             <a href="{{ image.get_absolute_url }}" class="title">
                 {{ image.title }}
